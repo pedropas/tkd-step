@@ -15,6 +15,17 @@ class _AberturaScreenState extends State<AberturaScreen> {
   var _configuracao = Configuracao();
 
   @override
+  void initState() {
+    super.initState();
+    _carregarConfiguracao();
+  }
+
+  Future<void> _carregarConfiguracao() async {
+    final config = await Configuracao.carregar();
+    setState(() => _configuracao = config);
+  }
+
+  @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
@@ -106,6 +117,7 @@ class _AberturaScreenState extends State<AberturaScreen> {
                       );
                       if (result != null) {
                         setState(() => _configuracao = result);
+                        result.salvar();
                       }
                     },
                     icon: const Icon(Icons.settings, size: 24),
