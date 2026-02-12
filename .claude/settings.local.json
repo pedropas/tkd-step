@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(if not exist \"C:\\\\projetos\\\\tkd_step\\\\lib\\\\screen\\\\configuracao\" mkdir \"C:\\\\projetos\\\\tkd_step\\\\lib\\\\screen\\\\configuracao\")",
+      "Bash(flutter analyze:*)",
+      "Bash(dart run:*)",
+      "Bash(flutter pub:*)"
+    ]
+  }
+}
